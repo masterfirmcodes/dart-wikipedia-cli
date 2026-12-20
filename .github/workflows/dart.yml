@@ -1,0 +1,46 @@
+
+name: Dart CI
+
+on:
+  push:
+    branches:
+      - main
+
+  pull_request:
+    branches:
+      - main
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    name: Analyze and test
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Dart SDK
+        uses: dart-lang/setup-dart@v1
+        with:
+          sdk: stable
+
+      - name: Install workspace dependencies
+        run: dart pub get
+
+      - name: Analyze Dart workspace
+        run: dart analyze
+
+      - name: Test CLI package
+        working-directory: cli
+        run: dart test
+
+      - name: Test command_runner package
+        working-directory: command_runner
+        run: dart test
+
+      - name: Test wikipedia package
+        working-directory: wikipedia
+        run: dart test
